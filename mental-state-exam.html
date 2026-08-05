@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental State Examination - EMDR Therapy Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .info-box p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 35px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .section-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .question-group {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e8e8e8;
+        }
+
+        .question-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .question {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .sub-questions {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .sub-question {
+            color: #555;
+            margin: 8px 0;
+            padding-left: 15px;
+            border-left: 3px solid #e0e0e0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .notes-area {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 80px;
+            margin-top: 10px;
+            transition: border-color 0.3s;
+        }
+
+        .notes-area:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .observation-tag {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .clinical-note {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #2e7d32;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .back-link {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mental State Examination (MSE)</h1>
+            <p>Comprehensive Assessment Tool for EMDR Therapy Sessions</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <h3>About the Mental State Examination</h3>
+                <p>The MSE is a structured assessment of a client's current psychological functioning. It provides a systematic evaluation across multiple domains including appearance, behavior, mood, thought processes, cognition, and insight. This examination helps inform treatment planning and track progress throughout EMDR therapy.</p>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">1</div>
+                    <div class="section-title">Appearance</div>
+                </div>
+                <div class="question-group">
+                    <span class="observation-tag">OBSERVE</span>
+                    <div class="question">How does the client present physically?</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• General appearance (grooming, hygiene, dress)</div>
+                        <div class="sub-question">• Age appearance relative to stated age</div>
+                        <div class="sub-question">• Physical health indicators</div>
+                        <div class="sub-question">• Notable physical characteristics or abnormalities</div>
+                        <div class="sub-question">• Eye contact and facial expressions</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document observations here..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">2</div>
+                    <div class="section-title">Behavior & Psychomotor Activity</div>
+                </div>
+                <div class="question-group">
+                    <span class="observation-tag">OBSERVE</span>
+                    <div class="question">How is the client behaving during the session?</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Motor activity level (normal, agitated, retarded, restless)</div>
+                        <div class="sub-question">• Gait and posture</div>
+                        <div class="sub-question">• Abnormal movements (tremors, tics, mannerisms)</div>
+                        <div class="sub-question">• Level of cooperation and rapport</div>
+                        <div class="sub-question">• Response to examiner</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document observations here..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">3</div>
+                    <div class="section-title">Speech & Language</div>
+                </div>
+                <div class="question-group">
+                    <span class="observation-tag">OBSERVE & ASK</span>
+                    <div class="question">How does the client communicate verbally?</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Rate (pressured, slow, normal)</div>
+                        <div class="sub-question">• Volume (loud, soft, normal)</div>
+                        <div class="sub-question">• Tone and articulation</div>
+                        <div class="sub-question">• Spontaneity and productivity</div>
+                        <div class="sub-question">• Language abnormalities (neologisms, word salad, echolalia)</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document observations here..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">4</div>
+                    <div class="section-title">Mood & Affect</div>
+                </div>
+                <div class="question-group">
+                    <span class="observation-tag">ASK</span>
+                    <div class="question">"How have you been feeling lately?"</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Subjective mood (client's description in their own words)</div>
+                        <div class="sub-question">• Duration and stability of mood</div>
+                    </div>
+                    <div class="clinical-note">
+                        <strong>Mood:</strong> Sustained emotional state reported by the client
+                    </div>
+                    <textarea class="notes-area" placeholder="Document client's reported mood..."></textarea>
+                </div>
+
+                <div class="question-group">
+                    <span class="observation-tag">OBSERVE</span>
+                    <div class="question">What affect do you observe?</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Quality (euthymic, depressed, anxious, irritable, euphoric, angry)</div>
+                        <div class="sub-question">• Range (full, restricted, blunted, flat)</div>
+                        <div class="sub-question">• Appropriateness to content</div>
+                        <div class="sub-question">• Stability and reactivity</div>
+                        <div class="sub-question">• Congruence with stated mood</div>
+                    </div>
+                    <div class="clinical-note">
+                        <strong>Affect:</strong> Observable emotional expression and reactivity
+                    </div>
+                    <textarea class="notes-area" placeholder="Document observed affect..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">5</div>
+                    <div class="section-title">Thought Process</div>
+                </div>
+                <div class="question-group">
+                    <span class="observation-tag">OBSERVE</span>
+                    <div class="question">How does the client organize and express their thoughts?</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Organization (logical, goal-directed vs. disorganized)</div>
+                        <div class="sub-question">• Flow (circumstantial, tangential, loose associations, flight of ideas)</div>
+                        <div class="sub-question">• Blocking or thought withdrawal</div>
+                        <div class="sub-question">• Perseveration or repetition</div>
+                        <div class="sub-question">• Coherence and relevance</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document thought process observations..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">6</div>
+                    <div class="section-title">Thought Content</div>
+                </div>
+                <div class="question-group">
+                    <span class="observation-tag">ASK</span>
+                    <div class="question">"Have you been worrying about anything in particular?"</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Preoccupations or ruminations</div>
+                        <div class="sub-question">• Obsessions or compulsions</div>
+                        <div class="sub-question">• Phobias or fears</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document concerns and preoccupations..."></textarea>
+                </div>
+
+                <div class="question-group">
+                    <span class="observation-tag">ASK - CRITICAL</span>
+                    <div class="question">"Have you had any thoughts about harming yourself or ending your life?"</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Suicidal ideation (passive vs. active)</div>
+                        <div class="sub-question">• Intent and plan</div>
+                        <div class="sub-question">• Means and access</div>
+                        <div class="sub-question">• Protective factors</div>
+                    </div>
+                    <div class="clinical-note">
+                        <strong>Safety Assessment:</strong> If suicidal ideation is present, conduct thorough risk assessment and implement appropriate safety measures.
+                    </div>
+                    <textarea class="notes-area" placeholder="Document suicidal ideation assessment..."></textarea>
+                </div>
+
+                <div class="question-group">
+                    <span class="observation-tag">ASK</span>
+                    <div class="question">"Have you had any thoughts about harming others?"</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Homicidal ideation</div>
+                        <div class="sub-question">• Intent, plan, and means</div>
+                        <div class="sub-question">• Identified targets</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document homicidal ideation assessment..."></textarea>
+                </div>
+
+                <div class="question-group">
+                    <span class="observation-tag">ASK</span>
+                    <div class="question">"Have you had any unusual experiences or beliefs that others don't share?"</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Delusions (persecutory, grandiose, referential, somatic, erotomanic)</div>
+                        <div class="sub-question">• Ideas of reference</div>
+                        <div class="sub-question">• Thought broadcasting, insertion, or withdrawal</div>
+                        <div class="sub-question">• Fixity and impact of beliefs</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document unusual beliefs or delusions..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">7</div>
+                    <div class="section-title">Perceptual Disturbances</div>
+                </div>
+                <div class="question-group">
+                    <span class="observation-tag">ASK</span>
+                    <div class="question">"Have you seen, heard, or experienced things that others cannot?"</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Auditory hallucinations (voices, sounds)</div>
+                        <div class="sub-question">• Visual hallucinations</div>
+                        <div class="sub-question">• Tactile, olfactory, or gustatory hallucinations</div>
+                        <div class="sub-question">• Illusions or distortions</div>
+                        <div class="sub-question">• Depersonalization or derealization</div>
+                        <div class="sub-question">• Frequency, content, and impact</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document perceptual disturbances..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">8</div>
+                    <div class="section-title">Cognitive Functioning</div>
+                </div>
+                <div class="question-group">
+                    <span class="observation-tag">ASK & TEST</span>
+                    <div class="question">"Can you tell me today's date?"</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Orientation to time (date, day, year)</div>
+                        <div class="sub-question">• Orientation to place (location, city, building)</div>
+                        <div class="sub-question">• Orientation to person (self-identity, recognition of others)</div>
+                        <div class="sub-question">• Orientation to situation</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document orientation assessment..."></textarea>
+                </div>
+
+                <div class="question-group">
+                    <span class="observation-tag">TEST</span>
+                    <div class="question">Memory Assessment</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Immediate recall: "Repeat these three words: apple, table, penny"</div>
+                        <div class="sub-question">• Short-term memory: "Now recall those three words after a few minutes"</div>
+                        <div class="sub-question">• Long-term memory: "Where were you born? What did you do yesterday?"</div>
+                        <div class="sub-question">• Remote memory: Significant life events</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document memory assessment results..."></textarea>
+                </div>
+
+                <div class="question-group">
+                    <span class="observation-tag">TEST</span>
+                    <div class="question">Concentration & Attention</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Serial 7s: "Count backwards from 100 by 7s"</div>
+                        <div class="sub-question">• Spell "WORLD" backwards</div>
+                        <div class="sub-question">• Digit span (forward and backward)</div>
+                        <div class="sub-question">• Sustained attention during interview</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document concentration and attention..."></textarea>
+                </div>
+
+                <div class="question-group">
+                    <span class="observation-tag">ASK</span>
+                    <div class="question">Abstract Thinking</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Proverb interpretation: "What does 'Don't cry over spilled milk' mean?"</div>
+                        <div class="sub-question">• Similarities: "How are an apple and an orange alike?"</div>
+                        <div class="sub-question">• Differences: "What's the difference between a lie and a mistake?"</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document abstract thinking assessment..."></textarea>
+                </div>
+
+                <div class="question-group">
+                    <span class="observation-tag">OBSERVE</span>
+                    <div class="question">General Intellectual Functioning</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Vocabulary and language use</div>
+                        <div class="sub-question">• Fund of knowledge</div>
+                        <div class="sub-question">• Clinical impression of intelligence</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document general intellectual functioning..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">9</div>
+                    <div class="section-title">Insight</div>
+                </div>
+                <div class="question-group">
+                    <span class="observation-tag">ASK</span>
+                    <div class="question">"What do you think is causing your current difficulties?"</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Awareness of having a mental health condition</div>
+                        <div class="sub-question">• Understanding of symptoms and their impact</div>
+                        <div class="sub-question">• Attribution of difficulties (internal vs. external)</div>
+                        <div class="sub-question">• Denial, partial insight, or full insight</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document level of insight..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">10</div>
+                    <div class="section-title">Judgment</div>
+                </div>
+                <div class="question-group">
+                    <span class="observation-tag">ASK</span>
+                    <div class="question">"What would you do if you found a stamped, addressed envelope on the ground?"</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Decision-making capacity</div>
+                        <div class="sub-question">• Problem-solving abilities</div>
+                        <div class="sub-question">• Social judgment</div>
+                        <div class="sub-question">• Safety awareness and risk assessment</div>
+                        <div class="sub-question">• Impulse control</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document judgment assessment..."></textarea>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">11</div>
+                    <div class="section-title">Reliability</div>
+                </div>
+                <div class="question-group">
+                    <span class="observation-tag">CLINICAL IMPRESSION</span>
+                    <div class="question">How reliable is the client's self-report?</div>
+                    <div class="sub-questions">
+                        <div class="sub-question">• Consistency of information provided</div>
+                        <div class="sub-question">• Corroboration with collateral information</div>
+                        <div class="sub-question">• Evidence of exaggeration or minimization</div>
+                        <div class="sub-question">• Malingering indicators</div>
+                        <div class="sub-question">• Overall credibility</div>
+                    </div>
+                    <textarea class="notes-area" placeholder="Document reliability assessment..."></textarea>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 30px;">
+                <h3>Clinical Summary & Recommendations</h3>
+                <p>Based on the MSE findings, summarize the client's current mental status and provide recommendations for EMDR therapy approach or additional interventions needed.</p>
+                <textarea class="notes-area" style="min-height: 150px;" placeholder="Write your clinical summary and recommendations here..."></textarea>
+            </div>
+
+            <a href="MSE_GUIDE.md" class="back-link">← MSE Guide</a>
+        </div>
+    </div>
+
+    <script>
+        // Auto-save functionality
+        const textareas = document.querySelectorAll('.notes-area');
+        const STORAGE_KEY = 'mse_responses_';
+        
+        // Generate unique session ID
+        const sessionId = new URLSearchParams(window.location.search).get('session') || 'default';
+        
+        // Load saved responses
+        textareas.forEach((textarea, index) => {
+            const saved = localStorage.getItem(STORAGE_KEY + sessionId + '_' + index);
+            if (saved) {
+                textarea.value = saved;
+            }
+            
+            // Save on input
+            textarea.addEventListener('input', (e) => {
+                localStorage.setItem(STORAGE_KEY + sessionId + '_' + index, e.target.value);
+            });
+        });
+
+        // Print functionality
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
