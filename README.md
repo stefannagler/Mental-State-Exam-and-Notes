@@ -6,15 +6,26 @@ Standalone Mental State Examination (MSE) tool and clinical documentation exampl
 
 | File | Purpose |
 |---|---|
-| `mental-state-exam.html` | Interactive MSE form (11 domains, auto-save, printable) |
+| `mental-state-exam.pdf` | **Standalone fillable PDF** — open and type in Preview/Acrobat; no HTML needed |
+| `mental-state-exam.html` | Interactive web form (also can export HTML / Word / fillable PDF) |
+| `pdf-lib.min.js` | Library used by the HTML page to export fillable PDFs |
 | `MSE_GUIDE.md` | Full guide with clinical context and best practices |
 | `MSE_QUICK_REFERENCE.md` | Quick reference card |
 | `CLINICAL_NOTE_EXAMPLES.md` | Sample notes (assessment, session, SOAP) |
+| `CLINICAL_NOTE_EXAMPLES.doc` | Same examples as a formatted Word document |
 | `firebase.json` | Optional Firebase Hosting config (serves MSE at `/`) |
 
 ## Quick start
 
-Open locally:
+**Standalone PDF (easiest for clinical use):**
+
+```bash
+open mental-state-exam.pdf
+```
+
+Fill the fields, then save/duplicate the file for that client.
+
+**Web form:**
 
 ```bash
 open mental-state-exam.html
@@ -26,11 +37,19 @@ Or with any static server from this folder:
 npx --yes serve .
 ```
 
+Regenerate the standalone PDF after form changes:
+
+```bash
+npm install
+npm run generate-pdf
+```
+
 ## Features
 
 - 11 assessment domains (appearance, behavior, speech, mood/affect, thought process/content, perceptions, cognition, insight, judgment, reliability)
 - Risk prompts for suicidal/homicidal ideation
-- Auto-save / session-oriented form state in the browser
+- Fresh blank form on each refresh
+- Save as HTML, Word (.doc), or editable (fillable) PDF
 - Printable clinical output
 - Educational note templates
 

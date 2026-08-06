@@ -1,0 +1,12 @@
+{
+  "name": "mental-state-exam-and-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone Mental State Examination (MSE) tool and clinical documentation examples.",
+  "scripts": {
+    "generate-pdf": "node scripts/generate-mse-pdf.js"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  }
+}
